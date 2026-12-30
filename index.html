@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vehicle Parking Permit System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* ================= HOME PAGE ================= */
+
+        .home-hero {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 75px 25px;
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(5, 25, 48, 0.94),
+                    rgba(13, 66, 108, 0.82)
+                ),
+                url("https://images.unsplash.com/photo-1506521781263-d8422e82f27a")
+                center / cover no-repeat;
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .home-hero::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 2px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            top: -100px;
+            right: -70px;
+        }
+
+        .home-hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 2px solid rgba(255,255,255,0.10);
+            border-radius: 50%;
+            bottom: -90px;
+            left: -50px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.12);
+            color: #fbbf24;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .home-hero h2 {
+            color: white;
+            font-size: clamp(30px, 5vw, 48px);
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .home-hero h2::after {
+            display: none;
+        }
+
+        .home-hero h2 span {
+            display: block;
+            color: #fbbf24;
+        }
+
+        .home-hero p {
+            color: #e2eaf3;
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* ================= PREMIUM BUTTONS ================= */
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 38px;
+        }
+
+        .premium-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 220px;
+            padding: 17px 18px;
+            overflow: hidden;
+
+            color: white;
+            text-decoration: none;
+            text-align: left;
+
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 13px;
+
+            background: linear-gradient(135deg, #087eaa, #164e83);
+
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+
+            transition: all 0.35s ease;
+        }
+
+        .premium-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+
+            background: linear-gradient(
+                110deg,
+                transparent,
+                rgba(255,255,255,0.35),
+                transparent
+            );
+
+            transform: skewX(-25deg);
+            transition: 0.6s;
+        }
+
+        .premium-btn:hover::before {
+            left: 150%;
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-7px);
+            color: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+            border-color: white;
+        }
+
+        .premium-btn .btn-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .premium-btn strong {
+            display: block;
+            font-size: 14px;
+        }
+
+        .premium-btn small {
+            display: block;
+            color: rgba(255,255,255,0.8);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .premium-btn .arrow {
+            margin-left: auto;
+            font-size: 22px;
+            transition: transform 0.3s;
+        }
+
+        .premium-btn:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        .premium-btn.btn-orange {
+            background: linear-gradient(135deg, #ff9f1c, #e76f00);
+        }
+
+        .premium-btn.btn-blue {
+            background: linear-gradient(135deg, #396afc, #164e83);
+        }
+
+        .premium-btn.btn-green {
+            background: linear-gradient(135deg, #11998e, #087eaa);
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features-heading {
+            text-align: center;
+            margin-top: 45px;
+            color: #163b63;
+            font-size: 27px;
+        }
+
+        .features-heading::after {
+            display: none;
+        }
+
+        .features-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(210px, 1fr)
+            );
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .feature {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, #ffffff, #f0f7ff);
+            padding: 28px 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            text-align: center;
+
+            box-shadow: 0 7px 20px rgba(0,0,0,0.07);
+
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.13);
+        }
+
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+
+            border-radius: 18px;
+            background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+            font-size: 30px;
+        }
+
+        .feature h3 {
+            color: #163b63;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ================= HOME HEADER ================= */
+
+        .home-header {
+            background: linear-gradient(135deg, #071b33, #164e83);
+            padding: 28px 20px;
+        }
+
+        .home-header h1 {
+            color: white;
+            font-size: 29px;
+        }
+
+        .home-header p {
+            color: #dbeafe;
+        }
+
+        /* ================= BRAND ================= */
+
+        .home-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #fbbf24;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .brand-icon {
+            display: inline-flex;
+            width: 35px;
+            height: 35px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #f39c12;
+            color: #102a43;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* ================= FOOTER ================= */
+
+        .home-footer {
+            background: #071b33;
+            border-top: 3px solid #f39c12;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+            color: white;
+        }
+
+        .home-footer p {
+            margin: 4px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 768px) {
+
+            .home-hero {
+                padding: 50px 18px;
+            }
+
+            .home-hero h2 {
+                font-size: 29px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .premium-btn {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .home-header h1 {
+                font-size: 22px;
+            }
+        }
+
+        @media(max-width: 480px) {
+
+            .home-hero {
+                padding: 40px 15px;
+            }
+
+            .home-hero p {
+                font-size: 14px;
+            }
+
+            .features-heading {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="home-header">
+
+        <div class="home-brand">
+            <span class="brand-icon">P</span>
+            <span>SMART PARKING</span>
+        </div>
+
+        <h1>Vehicle Parking Permit System</h1>
+
+        <p>Smart, Simple and Secure Parking Permit Management</p>
+
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register Permit</a>
+        <a href="permits.html">View Permits</a>
+        <a href="admin-login.html">Admin Login</a>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+        <!-- HERO SECTION -->
+
+        <section class="home-hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    SMART PARKING MANAGEMENT
+                </span>
+
+                <h2>
+                    Welcome to Vehicle
+                    <span>Parking Permit System</span>
+                </h2>
+
+                <p>
+                    Register your vehicle for parking permits, view your
+                    registration details and manage parking permits through
+                    our simple, secure and modern online system.
+                </p>
+
+                <!-- ADVANCED BUTTONS -->
+
+                <div class="hero-buttons">
+
+                    <a href="register.html"
+                       class="premium-btn btn-orange">
+
+                        <span class="btn-icon">🚗</span>
+
+                        <span>
+                            <strong>Register Your Vehicle</strong>
+                            <small>Apply for a parking permit</small>
+                        </span>
+
+                        <span class="arrow">→</span>
+
+                    </a>
+
+                    <a href="permits.html"
+                       class="premium-btn btn-blue">
+
+                        <span class="btn-icon">📋</span>
+
+                        <span>
+                            <strong>View Permits</strong>
+                            <small>Check registration details</small>
+                        </span>
+
+                        <span class="arrow">→</span>
+
+                    </a>
+
+                    <a href="admin-login.html"
+                       class="premium-btn btn-green">
+
+                        <span class="btn-icon">🔐</span>
+
+                        <span>
+                            <strong>Administrator Login</strong>
+                            <small>Manage parking requests</small>
+                        </span>
+
+                        <span class="arrow">→</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURES SECTION -->
+
+        <h2 class="features-heading">
+            Our System Features
+        </h2>
+
+        <p class="features-subtitle">
+            Everything you need for smart parking management.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature">
+
+                <div class="feature-icon">🚘</div>
+
+                <h3>Vehicle Registration</h3>
+
+                <p>
+                    Submit vehicle and owner details to request
+                    a parking permit easily.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">🅿️</div>
+
+                <h3>Smart Slot Allocation</h3>
+
+                <p>
+                    Manage available parking slots and
+                    reduce parking difficulties.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">🛡️</div>
+
+                <h3>Admin Dashboard</h3>
+
+                <p>
+                    Administrators can review permit requests
+                    and manage vehicle records.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">📄</div>
+
+                <h3>Permit Printing</h3>
+
+                <p>
+                    Print permit details for convenient
+                    parking identification.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer class="home-footer">
+
+        <p>
+            © 2026 Vehicle Parking Permit System
+        </p>
+
+        <p>
+            Academic Project | Smart Parking Management
+        </p>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
